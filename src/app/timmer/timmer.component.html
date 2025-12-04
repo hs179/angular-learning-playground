@@ -1,0 +1,34 @@
+<app-close-button></app-close-button>
+
+<div class="timer">
+
+  <div class="timer__inputs">
+    <div class="timer__field">
+      <label class="timer__label">Hours</label>
+      <input type="number" class="timer__input"[(ngModel)]="hour">
+    </div>
+
+    <div class="timer__field">
+      <label class="timer__label">Minutes</label>
+      <input type="number" class="timer__input" [(ngModel)]="minute">
+    </div>
+
+    <div class="timer__field">
+      <label class="timer__label">Seconds</label>
+      <input type="number" class="timer__input"  [(ngModel)]="second">
+    </div>
+  </div>
+
+  <div class="timer__display">
+    <span class="timer__digit"> {{ displayHour() }}</span>
+    <span class="timer__digit"> {{ displayMinute() }} </span>
+    <span class="timer__digit">{{ displaySecond() }}</span>
+  </div>
+
+  <div class="timer__buttons">
+    <button class="timer__btn timer__btn--start" (click)="startTimer()">Start</button>
+    <button class="timer__btn timer__btn--pause" (click)=" pauseTimer()">Pause</button>
+    <button class="timer__btn timer__btn--reset" (click)="resetTimer()">Reset</button>
+  </div>
+
+</div>

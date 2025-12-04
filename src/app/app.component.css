@@ -1,0 +1,131 @@
+/* GLOBAL RESETS (Good practice to put at the very top of your main CSS) */
+/* Reset default browser margins and padding for all elements */
+* {
+  box-sizing: border-box; /* Crucial for consistent box model calculations */
+  margin: 0;
+  padding: 0;
+}
+
+/* Base HTML and Body styles */
+html, body {
+  height: 100%; /* Ensure html and body take full viewport height */
+  width: 100%;  /* Ensure html and body take full viewport width */
+  overflow-x: hidden; /* Prevent horizontal scrollbar */
+  -webkit-text-size-adjust: 100%; /* Prevent text zooming on iOS landscape */
+  -ms-text-size-adjust: 100%; /* Prevent text zooming on IE */
+  -moz-osx-font-smoothing: grayscale; /* Smoother font rendering for Firefox */
+  -webkit-font-smoothing: antialiased; /* Smoother font rendering for Webkit */
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #1a1c22; /* Dark background for the entire page */
+  color: #e6eef8; /* Light text color for readability */
+  line-height: 1.6;
+
+  display: flex; /* Make body a flex container */
+  flex-direction: column; /* Stack children vertically */
+  /* No direct overflow-y on body if router-outlet is handling it */
+}
+
+/* Styling for the navigation container */
+.main-nav {
+  background-color: #282c34;
+  padding: 15px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  border-bottom: 1px solid #3a3f4a;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+
+  /* Animation for entering nav */
+  animation: fadeInDown 0.4s ease-out forwards;
+
+  flex-shrink: 0; /* Prevent nav from shrinking */
+  z-index: 100; /* Ensure nav is on top */
+  position: sticky; /* Make nav sticky to top, so it scrolls with content but stays visible */
+  top: 0; /* Stick to the top */
+  width: 100%; /* Ensure it spans full width */
+  /* Using sticky ensures it respects document flow, but remains visible */
+}
+
+/* Define the keyframe animation for fading in and sliding down */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Styling for individual navigation buttons */
+.navigate-button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: #61dafb;
+  color: #282c34;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease, color 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+}
+
+.navigate-button:hover {
+  background-color: #21a1f1;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+}
+
+.navigate-button:active {
+  background-color: #1a7bb9;
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.navigate-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(97, 218, 251, 0.6);
+}
+
+/* Styling for the router-outlet (where routed components will be displayed) */
+router-outlet {
+  display: block; /* Make router-outlet a block element for proper layout */
+  flex-grow: 1; /* Allow router-outlet to take up remaining vertical space */
+  /* Remove explicit top padding if nav is sticky, content will flow below it */
+  padding: 0 20px 20px 20px; /* Padding for content: top 0, right 20, bottom 20, left 20 */
+  /* overflow-y: auto; is usually handled by the component loaded in the outlet if it's very tall.
+     If the goal is to scroll the *entire* page below the nav, then keep overflow-y: auto on body (or html)
+     and remove it from here.
+     Given your description, I'm assuming you want the *page* to scroll, not just the router-outlet.
+     So, let's remove overflow-y from here and rely on body/html. */
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+  .main-nav {
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .navigate-button {
+    width: 100%;
+    flex-grow: 1;
+    min-width: unset;
+  }
+
+  router-outlet {
+    padding: 0 10px 10px 10px; /* Adjust padding for smaller screens */
+  }
+}

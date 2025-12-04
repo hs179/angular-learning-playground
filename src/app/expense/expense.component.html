@@ -1,0 +1,59 @@
+<app-close-button></app-close-button>
+
+<!-- 
+  Apply the Signal value to the class. 
+  If currentTheme() is 'theme-dark', the div gets class="container theme-dark"
+-->
+<div class="container" [ngClass]="currentTheme()">
+  
+  <!-- NEW: THEME SWITCHER -->
+  <div class="theme-switcher">
+    @for (t of availableThemes; track t.name) {
+      <button 
+        class="theme-btn"
+        [style.background-color]="t.color"
+        [class.active]="currentTheme() === t.class"
+        (click)="setTheme(t.class)"
+        title="Switch to {{ t.name }} theme">
+      </button>
+    }
+  </div>
+
+  <h2>💰 Pocket Expense Tracker</h2>
+
+  <!-- SECTION 1: THE DASHBOARD -->
+  <div class="dashboard">
+    <div class="card">
+      <small>Items</small>
+      <h3>{{ itemCount() }}</h3>
+    </div>
+    <div class="card total-card">
+      <small>Total Spent</small>
+      <h3>${{ totalCost() }}</h3>
+    </div>
+  </div>
+
+  <!-- SECTION 2: ADD ITEM FORM -->
+  <div class="input-group">
+    <input type="text" [(ngModel)]="inputName" placeholder="Expense Name (e.g. Coffee)">
+    <input type="number" [(ngModel)]="inputAmount" placeholder="Price ($)">
+    <button (click)="addExpense()">Add</button>
+  </div>
+
+  <!-- SECTION 3: THE LIST -->
+  <div class="list-container">
+    @if (expenses().length === 0) {
+      <p class="empty-msg">No expenses yet. Add one above!</p>
+    }
+
+    @for (item of expenses(); track item.id) {
+      <div class="list-item">
+        <div class="item-info">
+          <span class="name">{{ item.name }}</span>
+          <span class="price">${{ item.amount }}</span>
+        </div>
+        <button class="delete-btn" (click)="removeExpense(item.id)">✖</button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,173 @@
+/* General styling for the component's main container */
+.main-container {
+  max-width: 900px; /* Limit content width for better readability */
+  margin: 20px auto; /* Center the container with vertical spacing */
+  padding: 20px 30px; /* Internal padding */
+  background-color: #282c34; /* Dark background for the content area */
+  border-radius: 12px; /* Rounded corners for the container */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); /* Soft, deep shadow */
+  color: #e6eef8; /* Light text color */
+}
+
+/* Styling for section headings (h5 with class rounded-border) */
+.rounded-border {
+  background-color: #3a3f4a; /* Slightly lighter dark background for headings */
+  color: #61dafb; /* Vibrant blue for heading text */
+  padding: 10px 15px; /* Padding inside the heading */
+  border-radius: 8px; /* Rounded corners */
+  margin-top: 30px; /* Space above each section */
+  margin-bottom: 20px; /* Space below each section */
+  font-size: 1.2em; /* Slightly larger font for headings */
+  font-weight: 700; /* Bold heading */
+  text-align: center; /* Center the text */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow for headings */
+}
+
+/* Paragraph styling for general text */
+p {
+  line-height: 1.6; /* Good line spacing for readability */
+  margin-bottom: 15px; /* Space below paragraphs */
+}
+
+/* Styling for the CustomDirective paragraph */
+p[CustomDirective] {
+  font-style: italic;
+  color: #a0a0a0; /* Slightly greyed out for a hint text */
+}
+
+/* Fixed-size box styling (used for promise, observable, subject displays) */
+.fixed-box {
+  background-color: #1e2127; /* Even darker background for display boxes */
+  border: 1px solid #4a515c; /* Subtle border */
+  border-radius: 8px; /* Rounded corners */
+  padding: 15px; /* Internal padding */
+  margin-bottom: 20px; /* Space below the box */
+  max-height: 250px; /* Limit height for scrollability */
+  overflow-y: auto; /* Enable vertical scrolling if content overflows */
+  word-break: break-word; /* Prevent long words from overflowing */
+  line-height: 1.4; /* Adjust line height for content */
+  color: #c0d0e0; /* Slightly lighter text for content within boxes */
+}
+
+.fixed-box h4 {
+  color: #61dafb; /* Blue for post titles */
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 1.1em;
+}
+
+.fixed-box p {
+  font-size: 0.9em;
+  color: #a0a0a0; /* Grey for post body */
+  margin-bottom: 10px;
+}
+
+.fixed-box hr {
+  border: none;
+  border-top: 1px solid #3a3f4a; /* Divider between posts */
+  margin: 15px 0;
+}
+
+/* Styling for input fields */
+input[type="text"] {
+  width: calc(100% - 22px); /* Full width minus padding/border */
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #4a515c;
+  border-radius: 6px;
+  background-color: #1e2127; /* Dark background */
+  color: #e6eef8; /* Light text */
+  font-size: 1em;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #61dafb; /* Highlight border on focus */
+  box-shadow: 0 0 0 2px rgba(97, 218, 251, 0.3); /* Subtle glow */
+}
+
+/* Styling for buttons (submit, add new subscriber, complete) */
+input[type="submit"],
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background-color: #61dafb; /* Vibrant blue */
+  color: #282c34; /* Dark text */
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  margin-right: 10px; /* Space between buttons */
+  margin-bottom: 10px; /* Space below buttons */
+}
+
+input[type="submit"]:hover,
+button:hover {
+  background-color: #21a1f1; /* Darker blue on hover */
+  transform: translateY(-1px); /* Slight lift */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  color: #ffffff; /* Lighter text on hover */
+}
+
+input[type="submit"]:active,
+button:active {
+  transform: translateY(0); /* Return to original position */
+  background-color: #1a7bb9; /* Even darker blue */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input[type="submit"]:focus,
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(97, 218, 251, 0.5);
+}
+
+/* Specific adjustments for Behavior Subject and Reply Subject subscribers */
+.fixed-box strong {
+  color: #61dafb; /* Highlight subscriber titles */
+}
+
+/* Override inline styles for consistency and reusability where possible */
+.fixed-box[style*="border: 1px solid black"] {
+    border-color: #4a515c !important; /* Use a consistent dark theme border */
+}
+
+.fixed-box[style*="border: 1px solid blue"] {
+    border-color: #21a1f1 !important; /* Use a consistent dark theme blue border */
+}
+
+/* Adjustments for the search box specifically */
+.search-box {
+  width: calc(100% - 22px); /* Full width minus padding/border */
+  margin-bottom: 20px; /* More space below search box */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .main-container {
+    margin: 10px auto;
+    padding: 15px;
+  }
+
+  input[type="text"] {
+    width: calc(100% - 20px); /* Adjust for smaller padding */
+  }
+
+  input[type="submit"],
+  button {
+    width: 100%; /* Full width buttons on small screens */
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+
+  /* Adjust fixed-box widths if needed for smaller screens */
+  .fixed-box {
+    width: auto !important; /* Override inline width for responsiveness */
+  }
+}
+
+/* Styles for app-close-button (assuming it uses its own encapsulated styles) */
+/* No specific styles needed here for app-close-button, as it's a standalone component
+   and should contain its own CSS. It will naturally position itself due to 'position: fixed'. */

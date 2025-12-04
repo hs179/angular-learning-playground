@@ -1,0 +1,12 @@
+[
+  { "name": "Posts", "url": "https://jsonplaceholder.typicode.com/posts" },
+  { "name": "Users", "url": "https://jsonplaceholder.typicode.com/users" },
+  { "name": "Comments", "url": "https://jsonplaceholder.typicode.com/comments" },
+  { "name": "Random Dog Image", "url": "https://dog.ceo/api/breeds/image/random" },
+  { "name": "Random Activity", "url": "https://www.boredapi.com/api/activity" },
+  { "name": "Random Advice", "url": "https://api.adviceslip.com/advice" },
+  { "name": "Cat Fact", "url": "https://catfact.ninja/fact" },
+  { "name": "Random User", "url": "https://randomuser.me/api/" },
+  { "name": "Indian Universities", "url": "http://universities.hipolabs.com/search?country=India" },
+  { "name": "Random Joke", "url": "https://official-joke-api.appspot.com/random_joke" }
+]

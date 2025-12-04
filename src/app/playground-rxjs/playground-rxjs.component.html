@@ -1,0 +1,112 @@
+<app-close-button></app-close-button>
+
+<div class="main-container">
+  <h5 class="rounded-border">Directives</h5>
+  <p CustomDirective>Welcome to RXJS playgroud</p>
+  <h5 class="rounded-border">pipes-inbuild</h5>
+  <p>Price: {{ currencyValue | currency:'USD' }}</p>
+  <p>Name: {{ Nameforpipe | uppercase}}</p>
+  <p>Name: {{ Nameforpipe | lowercase}}</p>
+  <p>Date: {{ todayDate | date}}</p>
+  <h5 class="rounded-border">pipes-custom</h5>
+  <p>Name: {{ Nameforpipe | exclaim}}</p>
+  <h5 class="rounded-border">promise</h5>
+ 
+  <div class="fixed-box">
+    @for( card of displaypromise; track card.id ){ 
+    <div >{{card.id}} - {{card.title}}</div>
+  }
+  </div>
+  
+ 
+
+  <h5 class="rounded-border">Observable</h5>
+    <br>
+    <input type="text" placeholder="Search posts..."  [(ngModel)]="searchText" (ngModelChange)="onSearchChange($event)" class="search-box"/>
+  <div class="fixed-box" style="margin-top: 10px;">
+   
+    @for(post of filteredPosts; track post.title){
+       <h4>{{ post.title }}</h4>
+      <p>{{ post.body }}</p>
+      <hr>
+    }
+  </div>
+
+
+  <h5 class="rounded-border">Subject</h5><br>
+  <input type="text" placeholder="subject" [(ngModel)]="subjectvalue">
+  <input type="submit" (click)="subjectfunction(subjectvalue)" > 
+  <div class="fixed-box" style="height: 40px; width: 10%; margin-top: 10px;">
+   {{subjectvalueshow}}
+  </div>
+
+
+  <h5 class="rounded-border">Behavior Subject</h5><br>
+<input type="text" placeholder="Behavior Subject" [(ngModel)]="Behaviorvalue">
+<input type="submit" (click)="behaviorfunction(Behaviorvalue)">
+<button (click)="addNewBehaviorSubscriber()" style="margin-left: 10px;">Add New Subscriber</button>
+
+<!-- First subscriber -->
+<div class="fixed-box" style="min-height: 40px; width: 15%; margin-top: 10px; border: 1px solid black; padding: 4px;">
+  <strong>Subscriber 1:</strong>
+  <div>{{Behaviorvalueshow}}</div>
+</div>
+
+<!-- Second subscriber (shows replayed + new values) -->
+<div class="fixed-box" style="min-height: 40px; width: 15%; margin-top: 10px; border: 1px solid blue; padding: 4px;">
+  <strong>Subscriber 2 (Replay 1):</strong>
+  <div *ngFor="let val of Behaviorvalueshow2">{{val}}</div>
+</div>
+
+
+
+
+
+<h5 class="rounded-border">Reply Subject</h5><br>
+<input type="text" placeholder="Reply Subject" [(ngModel)]="Replysubjectvalue">
+<input type="submit" (click)="replaysubjectfunction(Replysubjectvalue)"> 
+
+<!-- Button to add a new subscriber -->
+<button (click)="addNewSubscriber()" style="margin-left: 10px;">Add New Subscriber</button>
+
+<!-- Display for first subscriber -->
+<div class="fixed-box" 
+     style="min-height: 40px; width: 20%; margin-top: 10px; border: 1px solid black; padding: 4px;">
+  <strong>Subscriber 1:</strong>
+  <div *ngFor="let val of replysubjectvalueshow">{{ val }}</div>
+</div>
+
+<!-- Display for second subscriber -->
+<div class="fixed-box" 
+     style="min-height: 40px; width: 20%; margin-top: 10px; border: 1px solid blue; padding: 4px;">
+  <strong>Subscriber 2 (Replay 2):</strong>
+  <div *ngFor="let val of secondSubscriberValues">{{ val }}</div>
+</div>  
+
+
+
+
+<h5 class="rounded-border">Async Subject</h5><br>
+
+<input type="text" placeholder="Async Subject" [(ngModel)]="Asyncvalue">
+<input type="submit" (click)="asyncFunction(Asyncvalue)">
+<button (click)="completeAsyncSubject()">Complete</button>
+<button (click)="addNewAsyncSubscriber()">Add New Subscriber</button>
+
+<div class="fixed-box" style="height: 80px; width: 10%; margin-top: 10px;">
+  First Subscriber: {{ Asyncvalueshow }}
+</div>
+
+<div class="fixed-box" style="height: 80px; width: 10%; margin-top: 10px;">
+  Second Subscriber Values: {{ Asyncvalueshow2 }}
+</div>
+
+
+
+  
+  
+
+  
+
+
+</div>

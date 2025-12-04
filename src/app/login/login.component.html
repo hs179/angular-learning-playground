@@ -1,0 +1,55 @@
+<div class="login-container">
+  <div class="login-card">
+    
+    <div class="header">
+      <h2>Welcome Back</h2>
+      <p>Please enter your details to sign in.</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      
+      <!-- CLEAN INPUTS (No validation messages here) -->
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input 
+          id="email" 
+          type="email" 
+          formControlName="email" 
+          placeholder="admin@gmail.com"
+        >
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input 
+          id="password" 
+          type="password" 
+          formControlName="password" 
+          placeholder="••••••"
+        >
+      </div>
+
+      <button type="submit" [disabled]="isLoading()">
+        @if (isLoading()) {
+          <span class="spinner"></span> Checking...
+        } @else {
+          Login
+        }
+      </button>
+
+    </form>
+
+    <div class="footer">
+      <p>Don't have an account? <a>Sign up</a></p>
+    </div>
+
+  </div>
+
+  <!-- 🔔 SNACKBAR NOTIFICATION (Floating at bottom) -->
+  @if (isSnackVisible()) {
+    <div class="snackbar fade-in">
+      {{ snackMessage() }}
+    </div>
+  }
+
+</div>

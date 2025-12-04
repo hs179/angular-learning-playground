@@ -1,0 +1,66 @@
+<app-close-button></app-close-button>
+
+<div class="movie-container">
+  <h1>🍿 My Watchlist</h1>
+
+  <!-- STATS SECTION -->
+  <div class="stats">
+    <!-- Using Computed Signals -->
+    <p>Progress: {{ watchedCount() }} / {{ totalCount() }} watched</p>
+    
+    <!-- Nested @if for a fun message -->
+    @if (watchedCount() === totalCount() && totalCount() > 0) {
+      <span class="badge-gold">🏆 Movie Buff!</span>
+    }
+  </div>
+
+  <!-- INPUT SECTION -->
+  <div class="input-group">
+    <!-- Note: Using signal for ngModel requires parens in the getter, but usually it's easier to use a normal variable for inputs. 
+         If using signal: [ngModel]="newMovieTitle()" (ngModelChange)="newMovieTitle.set($event)" 
+         To keep it simple, let's assume standard 2-way binding works if input is a normal var, 
+         but here is the syntax if 'newMovieTitle' is a WritableSignal: -->
+    <input 
+      [ngModel]="newMovieTitle()" 
+      (ngModelChange)="newMovieTitle.set($event)" 
+      (keyup.enter)="addMovie()"
+      placeholder="Add a movie..."
+    >
+    <button (click)="addMovie()">Add</button>
+  </div>
+
+  <!-- LIST SECTION -->
+  <div class="list">
+    
+    <!-- THE NEW @FOR LOOP -->
+    @for (movie of movies(); track movie.id) {
+      
+      <div 
+        class="movie-card" 
+        [class.watched]="movie.isWatched"
+        (click)="toggleWatched(movie.id)"
+      >
+        <div class="info">
+          <!-- THE NEW @IF BLOCK -->
+          @if (movie.isWatched) {
+            <span class="icon">✅</span>
+          } @else {
+            <span class="icon">🍿</span>
+          }
+          
+          <span class="title">{{ movie.title }}</span>
+        </div>
+
+        <button class="delete-btn" (click)="deleteMovie(movie.id, $event)">🗑</button>
+      </div>
+
+    } @empty {
+      <!-- This shows automatically if the array is empty! -->
+      <div class="empty-state">
+        <p>📭 Your list is empty.</p>
+        <small>Add your favorite movies above!</small>
+      </div>
+    }
+
+  </div>
+</div>

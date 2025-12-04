@@ -1,0 +1,103 @@
+/* --- Main Layout (Same as before) --- */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #f0f2f5; /* Clean grey background */
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.login-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 380px;
+}
+
+.header { text-align: center; margin-bottom: 2rem; }
+.header h2 { margin: 0; color: #1a1a1a; }
+.header p { color: #666; font-size: 0.9rem; margin-top: 5px; }
+
+/* --- Clean Inputs --- */
+.input-group { margin-bottom: 1.5rem; display: flex; flex-direction: column; }
+label { font-weight: 600; color: #333; margin-bottom: 8px; font-size: 0.9rem; }
+
+input {
+  padding: 12px;
+  border: 2px solid #eee; /* Subtle border */
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+  outline: none;
+  background: #fafafa;
+}
+
+input:focus {
+  border-color: #333; /* Focus black */
+  background: white;
+}
+
+/* --- Button --- */
+button {
+  width: 100%;
+  padding: 14px;
+  background: #000; /* Black button */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+button:hover { opacity: 0.8; }
+button:disabled { background: #ccc; cursor: not-allowed; }
+
+.footer { text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: #666; }
+.footer a { color: #000; cursor: pointer; font-weight: bold; text-decoration: underline; }
+
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid #fff; border-top-color: transparent;
+  border-radius: 50%; animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+
+/* --- 🔔 SNACKBAR STYLES --- */
+.snackbar {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%); /* Center it */
+  
+  background-color: #323232; /* Dark Grey/Black */
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  
+  font-size: 0.95rem;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  z-index: 1000;
+  
+  display: flex;
+  align-items: center;
+  min-width: 250px;
+  justify-content: center;
+}
+
+/* Animation to slide it up */
+.fade-in {
+  animation: slideUp 0.3s ease-out forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; bottom: 10px; }
+  to { opacity: 1; bottom: 30px; }
+}

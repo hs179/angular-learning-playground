@@ -1,1 +1,96 @@
-/* You can add global styles to this file, and also import other style files */
+/* app.component.css */
+
+/* No need for * reset here, style.css handles it */
+
+html, body {
+  /* These are globally defined in style.css, no need to duplicate */
+  /* If you need specific overrides, you can put them here */
+}
+
+body {
+  /* Ensure these are here if you want flex layout from app.component.css */
+  display: flex;
+  flex-direction: column;
+}
+
+.main-nav {
+  background-color: #282c34;
+  padding: 15px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  border-bottom: 1px solid #3a3f4a;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+
+  animation: fadeInDown 0.4s ease-out forwards;
+
+  flex-shrink: 0;
+  z-index: 100;
+  position: sticky; /* Sticky is generally preferred for headers */
+  top: 0;
+  width: 100%;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.navigate-button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: #61dafb;
+  color: #282c34;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease, color 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+}
+
+.navigate-button:hover {
+  background-color: #21a1f1;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+}
+
+.navigate-button:active {
+  background-color: #1a7bb9;
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.navigate-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(97, 218, 251, 0.6);
+}
+
+router-outlet {
+  display: block;
+  flex-grow: 1; /* This will make router-outlet fill remaining height */
+  padding: 0 20px 20px 20px; /* Padding for content, bottom padding to prevent content hugging the bottom */
+  /* No overflow-y here if body is scrolling */
+}
+
+@media (max-width: 768px) {
+  .main-nav {
+    justify-content: center;
+    padding: 10px;
+  }
+  .navigate-button {
+    width: 100%;
+    flex-grow: 1;
+    min-width: unset;
+  }
+  router-outlet {
+    padding: 0 10px 10px 10px;
+  }
+}

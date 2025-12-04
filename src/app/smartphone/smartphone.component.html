@@ -1,0 +1,23 @@
+<div class="container">
+  <h1>📱 Smartphone Showcase</h1>
+  <p>Loaded via Angular Resolver (No Spinner inside!)</p>
+
+  <div class="grid">
+    @for (phone of productList(); track phone.id) {
+      <div class="card">
+        <div class="image-box">
+          <img [src]="phone.thumbnail" [alt]="phone.title">
+        </div>
+        <div class="details">
+          <h3>{{ phone.title }}</h3>
+          <div class="price-row">
+            <span class="price">${{ phone.price }}</span>
+            <span class="rating">⭐ {{ phone.rating }}</span>
+          </div>
+          <p class="desc">{{ phone.description | slice:0:60 }}...</p>
+          <button>Buy Now</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

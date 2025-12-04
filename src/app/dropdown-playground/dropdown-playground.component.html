@@ -1,0 +1,38 @@
+<app-close-button></app-close-button>
+
+<div class="dropdown-container">
+    <!-- Country Dropdown -->
+    <div class="form-group">
+        <label>Country:</label>
+        <select [(ngModel)]="selectedCountry" (change)="countrychange()">
+            <option value="">Select Country</option>
+            @for(item of countries; track item.id){
+                 <option [value]="item.id">{{item.name}}</option>
+            }
+           
+        </select>
+    </div>
+
+    <!-- State Dropdown -->
+    <div class="form-group">
+        <label>State:</label>
+        <select [(ngModel)]="selectedState" (change)="statechange()">
+            <option value="">Select State</option>
+            @for(item of filteredStates; track item.id){
+                 <option [value]="item.id">{{item.name}}</option>
+            }
+           
+        </select>
+    </div>
+
+    <!-- City Dropdown -->
+    <div class="form-group">
+        <label>City:</label>
+        <select [(ngModel)]="selectedcity" (change)="citychange()">
+            <option value="">Select City</option>
+            @for(item of filteredcity; track item.id){
+                <option [value]="item.id">{{item.name}}</option>
+            }
+        </select>
+    </div>
+</div>
